@@ -33,3 +33,32 @@ let loader = DataLoader(
 )
 
 loader.start()
+
+
+
+struct PricedTaskScheduler {
+    let taskCount: Int
+    let costPerTask: Double
+    let prepare: (Int) -> Void
+    let execute: (Double) -> Void
+    let cleanUp: () -> Void
+    let finish: () -> Void
+
+    func start() {
+        prepare(taskCount)
+        execute(Double(taskCount) * costPerTask)
+        cleanUp()
+        finish()
+    }
+}
+
+let scheduler = PricedTaskScheduler(
+    taskCount: 3,
+    costPerTask: 2.5,
+    prepare: { n in print("Preparing \(n) tasks") },
+    execute: { total in print("Total cost: \(total)") },
+    cleanUp: { print("Cleaning up") },
+    finish: { print("Done") }
+)
+
+scheduler.start()
