@@ -8,7 +8,13 @@
 import Foundation
 
 print("Chaining Closures")
-
+print("This pattern (a fixed sequence of steps where the caller supplies the behavior) shows up all over real apps.")
+print("1. Loading data from a network (very common in iOS apps)")
+print("2. Database work")
+func dash() -> Void {
+    print("-----")
+}
+dash()
 struct TaskScheduler {
     let prepare: () -> Void
     let execute: () -> Void
@@ -30,69 +36,66 @@ let scheduler = TaskScheduler(
     finish: {}
 )
 
-let scheduler2 = TaskScheduler {
-    print("Preparing resources.....")
-} execute: {
-    print("Executing tasks...")
-} cleanUp: {
-    print("Cleaning up resources....")
-} finish: {
-    print("All tasks finished!")
-}
+let scheduler2 = TaskScheduler (
+    prepare:{print("Preparing resources.....")},
+    execute: {print("Executing tasks...")},
+    cleanUp: {print("Cleaning up resources....")},
+    finish: {print("All tasks finished!")}
+)
 
 scheduler2.start()
-
+dash()
 
 struct NewTaskScheduler {
-    let prepare: () -> Void
     let x:Int
-    let execute: () -> Void
+    let prepare: (Int) -> Void
+    let execute: (Int) -> Void
     let cleanUp: () -> Void
     let finish: () -> Void
     
     func start() {
-        prepare()
-        execute()
+        prepare(x)
+        execute(x)
         cleanUp()
         finish()
     }
 }
 
-let newScheduler = NewTaskScheduler(prepare: {}, x: 1) {
-   
-} cleanUp: {
+let newScheduler = NewTaskScheduler(
+    x: 3,
+    prepare: { n in print("Preparing \(n) tasks") },
+    execute: { n in print("Running \(n) tasks") },
+    cleanUp: { print("Cleaning up") },
+    finish: { print("Done") }
+)
 
-} finish: {
-    
-}
-
+newScheduler.start()
+dash()
 struct NewerTaskScheduler {
     let x:Int
     let y: Int
     let name: String
-    let prepare: () -> Void
+    let prepare: (String) -> Void
     let execute: () -> Void
     let cleanUp: () -> Void
     let finish: () -> Void
     
     func start() {
-        prepare()
+        prepare(name)
         execute()
         cleanUp()
         finish()
     }
 }
 
-let newerScheduler = NewerTaskScheduler(
-    x: 3,
+NewerTaskScheduler(
+    x: 4,
     y: 5,
-    name: "Hello") {
-        <#code#>
-    } execute: {
-        <#code#>
-    } cleanUp: {
-        <#code#>
-    } finish: {
-        <#code#>
-    }
+    name: "Hello",
+    prepare: {n in print("Preparing \(n)")},
+    execute: {print("hello")},
+    cleanUp: {print("hello")},
+    finish: {print("hello")}
+).start()
+dash()
 
